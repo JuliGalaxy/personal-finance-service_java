@@ -6,6 +6,7 @@ import finance.core.Wallet;
 import finance.infra.AuthService;
 import finance.infra.WalletFileRepository;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -32,6 +33,8 @@ public final class Main {
     }
 
     public static void main(String[] args) {
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
+        System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
         Path directory = args.length > 0 ? Path.of(args[0]) : Path.of("data");
         new Main(directory).run();
     }
